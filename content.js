@@ -1,6 +1,6 @@
 // Humble Dates: annotates "Please reveal your key before mm/dd/yyyy" and
 // "Key expired on mm/dd/yyyy" with a readable date, and highlights keys that
-// must be revealed within two months.
+// must be revealed within four months.
 (() => {
   'use strict';
 
@@ -12,7 +12,7 @@
   const CONTAINER_CLASS = 'divide-informational-secondary';
   const HIGHLIGHT_COLOUR = '#e65100'; // deep orange
   const READABLE_CLASS = 'humble-dates-readable';
-  const WARNING_MONTHS = 2;
+  const WARNING_MONTHS = 4;
 
   const MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',

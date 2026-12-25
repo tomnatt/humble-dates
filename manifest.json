@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Humble Dates",
   "version": "1.0.0",
-  "description": "Shows Humble Bundle key expiry dates in a readable format and highlights keys expiring within two months.",
+  "description": "Shows Humble Bundle key expiry dates in a readable format and highlights keys expiring within four months.",
   "content_scripts": [
     {
       "matches": ["https://www.humblebundle.com/home/library*"],

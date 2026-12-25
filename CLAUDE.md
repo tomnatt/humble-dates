@@ -12,8 +12,8 @@ It looks for two phrases followed by a US-format `mm/dd/yyyy` date:
 
 For both, it appends a readable date after the date, e.g. `03/01/2027 (1st March 2027).`
 
-For the "reveal" phrase only, if the date is on or before today + 2 months (past dates
-included), it sets the background of the enclosing `.divide-informational-secondary` div to deep
+For the "reveal" phrase only, if the date is on or before today + 4 months (past dates
+included; set by `WARNING_MONTHS` in `content.js`), it sets the background of the enclosing `.divide-informational-secondary` div to deep
 orange (`#e65100`). "Key expired on" dates are annotated but never highlighted.
 
 The page shows "Key expired on" text without a full stop, so the annotation for that phrase ends
