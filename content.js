@@ -59,6 +59,17 @@
     return el.closest(`.${CONTAINER_CLASS}`);
   }
 
+  // Does the text following the date begin with "."? Looks past an empty
+  // remainder to the next sibling (or the wrapper's next sibling).
+  function startsWithFullStop(afterDate, parent) {
+    let following = afterDate.nodeValue;
+    if (!following.trim()) {
+      const next = afterDate.nextSibling || parent.nextSibling;
+      following = next ? next.textContent : '';
+    }
+    return /^\s*\./.test(following);
+  }
+
   function processTextNode(textNode) {
     const parent = textNode.parentElement;
     if (!parent || parent.classList.contains(READABLE_CLASS)) return;
@@ -87,7 +98,10 @@
     const afterDate = textNode.splitText(match.index + match[0].length);
     const span = document.createElement('span');
     span.className = READABLE_CLASS;
-    span.textContent = ` (${formatReadable(date)})`;
+    // "Key expired on" text has no full stop of its own on the page, so add one
+    // unless the text straight after the date already starts with a full stop.
+    const needsFullStop = !isReveal && !startsWithFullStop(afterDate, parent);
+    span.textContent = ` (${formatReadable(date)})${needsFullStop ? '.' : ''}`;
     parent.insertBefore(span, afterDate);
 
     if (isReveal && isExpiringSoon(date)) {

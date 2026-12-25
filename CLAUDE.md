@@ -16,6 +16,10 @@ For the "reveal" phrase only, if the date is on or before today + 2 months (past
 included), it sets the background of the enclosing `.divide-informational-secondary` div to deep
 orange (`#e65100`). "Key expired on" dates are annotated but never highlighted.
 
+The page shows "Key expired on" text without a full stop, so the annotation for that phrase ends
+with one: `Key expired on 12/01/2026 (1st December 2026).` It is skipped if the text after the
+date already starts with `.`, so a future markup change cannot produce `..`.
+
 ## Files
 
 - `manifest.json`: extension manifest; a single content script, no permissions, no build step.
@@ -29,7 +33,8 @@ orange (`#e65100`). "Key expired on" dates are annotated but never highlighted.
   comes directly before it, either in the same text node or just before
   the element wrapping the date. This keeps unrelated dates on the page untouched.
 - The text node is split after the date, and a `<span class="humble-dates-readable">` is inserted
-  before the trailing full stop. If that span is already the next sibling, the node is skipped,
+  before the trailing full stop. For `EXPIRED_RE` matches, `startsWithFullStop` decides whether
+  the span also carries a `.`. If that span is already the next sibling, the node is skipped,
   so re-scans do not add the date twice.
 - The library page is rendered client-side, so a `MutationObserver` on `document.body` re-scans
   once per animation frame after DOM changes. Highlighting changes only the `style` attribute,
